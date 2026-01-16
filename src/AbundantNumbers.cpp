@@ -18,12 +18,53 @@ string abundantNum(){
     string result;
     
     //TODO: Create a loop that will execute the program until the user inputs -1
-        cout << "Enter a number (-1 to quit): ";
-        //TODO: Prompt the user to input a number. Use the numInput variable.
+        
 
-        //TODO: Create the main logic that will calculate if a number is abundant
-        //      Start by creating a for loop that will iterate from 1 to the number
-        //      that the user input.
+        while (numInput != -1) {
+
+
+            cout << "Enter a number (-1 to quit): ";
+            //TODO: Prompt the user to input a number. Use the numInput variable.
+            cin >> numInput;
+
+            
+            //TODO: Create the main logic that will calculate if a number is abundant
+            //      Start by creating a for loop that will iterate from 1 to the number
+            //      that the user input.
+
+
+            for (int i = 1; i < numInput; i++) {
+
+                if (numInput % i == 0) {
+
+                    numSum += i;
+
+                }
+            }
+
+            result = to_string(numInput);
+
+            if (numInput > numSum) {
+
+                cout << result << " is a deficient number\n";
+
+            }
+            else if (numInput < numSum) {
+
+                cout << result << " is an abundant number\n";
+
+            }
+            else {
+
+                cout << result << " is a perfect number\n";
+
+            }
+
+            numSum = 0;
+
+        }
+
+        
 
         //TODO: If numInput has a remainder then i is NOT a divisor
         //      If numInput does NOT have a remainder then add it to numSum
@@ -35,7 +76,7 @@ string abundantNum(){
         //      result = "an abundant number"
         //TODO: Finally, remember to set numSum back to 0
 
-        cout << numInput << " is " << result << endl; 
+        //cout << numInput << " is " << result << endl; 
         //For testing purposes. Please leave in the program
         ss_input << numInput;
         ss_result << result;
